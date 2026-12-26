@@ -25,6 +25,39 @@ import { FcGoogle } from 'react-icons/fc';
 import { getGoogleLoginUrl } from '@/lib/auth';
 import { Button } from '@/components/ui/Button';
 
+  const Field = ({ handleChange, id, label, name, type = 'text', placeholder, autoComplete, value, icon, error: ferr }: {
+    handleChange: React.ChangeEventHandler<HTMLInputElement>;
+    id: string;
+    label: string;
+    name: string;
+    type?: string;
+    placeholder: string;
+    autoComplete?: string;
+    value: string;
+    icon: React.ReactNode;
+    error?: string;
+  }) => (
+    <div className="w-full">
+      <label htmlFor={id} className="block text-xs font-black text-[var(--muted-foreground)] mb-3 uppercase tracking-[0.2em] ml-1">{label}</label>
+      <div className="relative group">
+        <div className="absolute left-5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] group-focus-within:text-green-500 transition-colors">
+          {icon}
+        </div>
+        <input
+          id={id}
+          name={name}
+          type={type}
+          autoComplete={autoComplete}
+          placeholder={placeholder}
+          value={value}
+          onChange={handleChange}
+          className={`w-full h-14 pl-14 pr-6 rounded-2xl bg-[var(--background-soft)] border ${ferr ? 'border-red-500/50' : 'border-[var(--border-color)]'} text-[var(--foreground)] font-bold text-sm focus:ring-2 ${ferr ? 'focus:ring-red-500/20 focus:border-red-500' : 'focus:ring-green-500/20 focus:border-green-500'} transition-all outline-none placeholder:text-[var(--muted-foreground)]/50 shadow-inner`}
+        />
+      </div>
+      {ferr && <p className="mt-2 text-xs font-bold text-red-500 ml-1">{ferr}</p>}
+    </div>
+  );
+
 export default function RegisterPage() {
   const { register } = useAuth();
   const [formData, setFormData] = useState({
@@ -93,7 +126,7 @@ export default function RegisterPage() {
     setIsLoading(false);
   };
 
-  const waLink = 'https://wa.me/6281234567890?text=' + encodeURIComponent('Halo Admin DietCare, saya ingin bertanya tentang pendaftaran.');
+  const waLink = 'https://wa.me/6285798137527?text=' + encodeURIComponent('Halo Admin DietCare, saya ingin bertanya tentang pendaftaran.');
 
   // Animation variants
   const containerVariants = {
@@ -113,42 +146,10 @@ export default function RegisterPage() {
     }
   } satisfies Variants;
 
-  const Field = ({ id, label, name, type = 'text', placeholder, autoComplete, value, icon, error: ferr }: {
-    id: string;
-    label: string;
-    name: string;
-    type?: string;
-    placeholder: string;
-    autoComplete?: string;
-    value: string;
-    icon: React.ReactNode;
-    error?: string;
-  }) => (
-    <div className="w-full">
-      <label htmlFor={id} className="block text-xs font-black text-[var(--muted-foreground)] mb-3 uppercase tracking-[0.2em] ml-1">{label}</label>
-      <div className="relative group">
-        <div className="absolute left-5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] group-focus-within:text-green-500 transition-colors">
-          {icon}
-        </div>
-        <input
-          id={id}
-          name={name}
-          type={type}
-          autoComplete={autoComplete}
-          placeholder={placeholder}
-          value={value}
-          onChange={handleChange}
-          className={`w-full h-14 pl-14 pr-6 rounded-2xl bg-[var(--background-soft)] border ${ferr ? 'border-red-500/50' : 'border-[var(--border-color)]'} text-[var(--foreground)] font-bold text-sm focus:ring-2 ${ferr ? 'focus:ring-red-500/20 focus:border-red-500' : 'focus:ring-green-500/20 focus:border-green-500'} transition-all outline-none placeholder:text-[var(--muted-foreground)]/50 shadow-inner`}
-        />
-      </div>
-      {ferr && <p className="mt-2 text-xs font-bold text-red-500 ml-1">{ferr}</p>}
-    </div>
-  );
-
   if (isSuccess) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-[var(--background)] px-6 relative overflow-hidden">
-        <Scene3DBackground subtle />
+        
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-green-500/10 rounded-full blur-[120px]" />
           <div className="absolute -bottom-[10%] -right-[10%] w-[30%] h-[30%] bg-blue-500/10 rounded-full blur-[100px]" />
@@ -182,7 +183,7 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen flex bg-[var(--background)] transition-colors duration-500 relative overflow-hidden">
-      <Scene3DBackground subtle />
+      
 
       <div className="absolute right-6 top-6 z-50 flex items-center gap-4">
         <ThemeToggle />
@@ -211,7 +212,7 @@ export default function RegisterPage() {
               </div>
               <div>
                 <span className="text-2xl font-black tracking-tighter text-[var(--foreground)] block">DietCare</span>
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-green-500">Premium Health</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-green-500">Gizi harian</span>
               </div>
             </Link>
           </motion.div>
@@ -231,12 +232,13 @@ export default function RegisterPage() {
 
           {/* Header */}
           <motion.div variants={itemVariants} className="mb-8">
+            <ol className="dc-steps"><li aria-current="step">01 Akun</li><li>02 Verifikasi</li><li>03 Profil</li></ol>
             <h1 className="text-4xl font-black text-[var(--foreground)] tracking-tight leading-tight">
-              Mulai perjalanan <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-400">sehatmu ✨</span>
+              Buat akun{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-500 to-emerald-400">DietCare</span>
             </h1>
             <p className="mt-3 text-[var(--muted-foreground)] font-medium text-base">
-              Daftar dan buat akun barumu hari ini.
+              Gunakan email yang bisa kamu buka untuk verifikasi.
             </p>
           </motion.div>
 
@@ -258,21 +260,21 @@ export default function RegisterPage() {
           </AnimatePresence>
 
           <form onSubmit={handleSubmit} className="space-y-5" id="register-form">
-            <motion.div variants={itemVariants} className="grid grid-cols-2 gap-4">
-              <Field id="register-name" label="Nama Lengkap" name="name" placeholder="Nama Lengkap" autoComplete="name" value={formData.name} icon={<FiUser size={20} />} error={fieldErrors.name?.[0]} />
-              <Field id="register-username" label="Username" name="username" placeholder="username" autoComplete="username" value={formData.username} icon={<FiAtSign size={20} />} error={fieldErrors.username?.[0]} />
+            <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Field handleChange={handleChange} id="register-name" label="Nama Lengkap" name="name" placeholder="Nama Lengkap" autoComplete="name" value={formData.name} icon={<FiUser size={20} />} error={fieldErrors.name?.[0]} />
+              <Field handleChange={handleChange} id="register-username" label="Nama pengguna" name="username" placeholder="username" autoComplete="username" value={formData.username} icon={<FiAtSign size={20} />} error={fieldErrors.username?.[0]} />
             </motion.div>
 
             <motion.div variants={itemVariants}>
-              <Field id="register-email" label="Email" name="email" type="email" placeholder="nama@email.com" autoComplete="email" value={formData.email} icon={<FiMail size={20} />} error={fieldErrors.email?.[0]} />
+              <Field handleChange={handleChange} id="register-email" label="Email" name="email" type="email" placeholder="nama@email.com" autoComplete="email" value={formData.email} icon={<FiMail size={20} />} error={fieldErrors.email?.[0]} />
             </motion.div>
 
             <motion.div variants={itemVariants}>
-              <Field id="register-phone" label="Nomor HP" name="phone" type="tel" placeholder="08xxxxxxxxxx" autoComplete="tel" value={formData.phone} icon={<FiPhone size={20} />} error={fieldErrors.phone?.[0]} />
+              <Field handleChange={handleChange} id="register-phone" label="Nomor HP" name="phone" type="tel" placeholder="08xxxxxxxxxx" autoComplete="tel" value={formData.phone} icon={<FiPhone size={20} />} error={fieldErrors.phone?.[0]} />
             </motion.div>
 
             <motion.div variants={itemVariants}>
-              <label htmlFor="register-password" className="block text-xs font-black text-[var(--muted-foreground)] mb-3 uppercase tracking-[0.2em] ml-1">Password</label>
+              <label htmlFor="register-password" className="block text-xs font-black text-[var(--muted-foreground)] mb-3 uppercase tracking-[0.2em] ml-1">Kata sandi</label>
               <div className="relative group">
                 <div className="absolute left-5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)] group-focus-within:text-green-500 transition-colors">
                   <FiLock size={20} />
@@ -295,7 +297,7 @@ export default function RegisterPage() {
             </motion.div>
 
             <motion.div variants={itemVariants}>
-              <Field id="register-password-confirm" label="Konfirmasi Password" name="password_confirmation" type={showPassword ? 'text' : 'password'} placeholder="Ulangi password" autoComplete="new-password" value={formData.password_confirmation} icon={<FiLock size={20} />} error={fieldErrors.password_confirmation?.[0]} />
+              <Field handleChange={handleChange} id="register-password-confirm" label="Ulangi kata sandi" name="password_confirmation" type={showPassword ? 'text' : 'password'} placeholder="Ulangi password" autoComplete="new-password" value={formData.password_confirmation} icon={<FiLock size={20} />} error={fieldErrors.password_confirmation?.[0]} />
             </motion.div>
 
             <motion.div variants={itemVariants} className="px-1">
@@ -401,7 +403,7 @@ export default function RegisterPage() {
             </h2>
 
             <p className="text-slate-400 text-lg font-medium max-w-sm mb-12 leading-relaxed">
-              Bergabunglah bersama ratusan klien yang berhasil mencapai target kesehatan dengan bimbingan ahli gizi profesional.
+              Setelah verifikasi email, masuk untuk melengkapi profil dan memilih program.
             </p>
 
             <div className="grid grid-cols-1 gap-4 w-full max-w-md">
@@ -431,11 +433,11 @@ export default function RegisterPage() {
         href={waLink}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-8 right-8 z-[100] group flex items-center gap-4"
+        className="fixed bottom-3 right-3 z-[100] group flex items-center gap-4"
       >
         <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl px-5 py-3 rounded-2xl border border-[var(--border-color)] shadow-2xl opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
           <p className="text-[10px] font-black uppercase tracking-widest text-[var(--muted-foreground)]">Butuh bantuan?</p>
-          <p className="text-sm font-black text-[var(--foreground)]">Chat Admin</p>
+          <p className="text-sm font-black text-[var(--foreground)]">085798137527</p>
         </div>
         <div className="w-16 h-16 rounded-[1.75rem] bg-[#25D366] text-white flex items-center justify-center shadow-[0_20px_40px_rgba(37,211,102,0.3)] hover:shadow-[0_25px_50px_rgba(37,211,102,0.4)] hover:-translate-y-2 transition-all duration-500 text-3xl">
           <FaWhatsapp />

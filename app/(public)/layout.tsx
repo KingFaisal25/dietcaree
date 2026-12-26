@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'DietCare — Konsultasi Gizi Online dengan Ahli Gizi Tersertifikasi',
+  title: 'DietCare — Konsultasi Gizi Online dengan Ahli Gizi',
   description:
-    'Platform konsultasi gizi dan diet online profesional. Dapatkan program diet personal dari ahli gizi bersertifikasi MTKI. Turunkan berat badan, kontrol gula darah, dan capai target kesehatanmu.',
+    'Pilih program, catat makanan, dan diskusikan progres bersama ahli gizi.',
   keywords: [
     'konsultasi gizi online',
     'ahli gizi',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'DietCare — Konsultasi Gizi Online',
     description:
-      'Dapatkan program diet personal dari ahli gizi bersertifikasi MTKI. 500+ klien berhasil mencapai target kesehatan mereka.',
+      'Jelajahi jurnal makan, konsultasi dan program gizi.',
     type: 'website',
     locale: 'id_ID',
     siteName: 'DietCare',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'DietCare — Konsultasi Gizi Online',
     description:
-      'Program diet personal dari ahli gizi bersertifikasi. Mulai perjalanan hidup sehat Anda sekarang.',
+      'Program diet personal dari ahli gizi. Mulai perjalanan hidup sehat Anda sekarang.',
   },
 };
 

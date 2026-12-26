@@ -54,7 +54,7 @@ function LoginContent() {
     }
   };
 
-  const waLink = 'https://wa.me/6281234567890?text=' + encodeURIComponent('Halo Admin DietCare, saya ingin berkonsultasi gratis.');
+  const waLink = 'https://wa.me/6285798137527?text=' + encodeURIComponent('Halo Admin DietCare, saya ingin berkonsultasi gratis.');
 
   const containerVariants = {
     hidden: { opacity: 0 },

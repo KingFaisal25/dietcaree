@@ -406,7 +406,7 @@ const CalculatorPage = () => {
               </div>
               <div className="flex flex-col md:flex-row gap-4 justify-center">
                 <Link 
-                  href={`https://wa.me/6281234567890?text=Halo+kak%2C+saya+baru+cek+kondisi+di+website.+BMI+saya+${results.bmi}+dan+target+saya+${formData.goal}.+Boleh+minta+rekomendasi+program%3F`}
+                  href="https://wa.me/6285798137527?text=Halo%20DietCare%2C%20saya%20ingin%20tanya%20program"
                   target="_blank"
                 >
                   <Button className="w-full md:w-auto bg-green-700 hover:bg-green-800 py-6 px-8 text-lg font-black shadow-xl">

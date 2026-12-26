@@ -608,7 +608,7 @@ export default function PricingPage() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <WaButton 
-                phoneNumber="6281234567890" 
+                phoneNumber="6285798137527" 
                 message="Halo, saya ingin konsultasi gratis untuk memilih program DietCare."
                 label="Konsultasi Gratis Sekarang"
                 variant="solid"

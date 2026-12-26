@@ -32,7 +32,7 @@ export default function NotFound() {
               <FiArrowLeft className="mr-2" /> Kembali ke Beranda
             </Button>
           </Link>
-          <Link href="https://wa.me/6281234567890" target="_blank">
+          <Link href="https://wa.me/6285798137527" target="_blank">
             <Button variant="outline" className="w-full py-6 text-lg font-bold border-green-600 text-green-600 hover:bg-green-50">
               <FiMessageSquare className="mr-2" /> Hubungi Kami via WA
             </Button>

@@ -7,7 +7,7 @@
  */
 
 // Ambil nomor dari env, fallback ke nomor default
-const WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER || '6281234567890';
+const WA_NUMBER = process.env.NEXT_PUBLIC_WA_NUMBER || '6285798137527';
 
 /**
  * Buat link WhatsApp yang siap diklik

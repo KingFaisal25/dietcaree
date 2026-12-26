@@ -505,7 +505,7 @@ export default function ProgramPage() {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <WaButton
-                phoneNumber="6281234567890"
+                phoneNumber="6285798137527"
                 message="Halo Admin DietCare, saya ingin konsultasi tentang program diet yang cocok untuk saya."
                 label="Chat WhatsApp Sekarang"
                 variant="solid"

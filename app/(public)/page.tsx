@@ -65,12 +65,13 @@ export default function HomePage() {
       });
   }, []);
 
-  const testimonials = [
-    { name: 'Sari Rahmawati', role: 'Program Body Goals', quote: 'Setelah 1 bulan, berat turun 4 kg dan badan terasa jauh lebih ringan. Ahli gizinya sangat suportif!', image: 21 },
-    { name: 'Dimas Pratama', role: 'Konsultasi Gizi', quote: 'Saya jadi lebih paham cara mengatur porsi makan tanpa merasa harus mengikuti diet yang menyiksa.', image: 12 },
-    { name: 'Nadia Putri', role: 'Meal Plan Personal', quote: 'Menu yang diberikan praktis dan sesuai kebiasaan saya. Perubahan kecilnya terasa nyata setiap minggu.', image: 32 },
-  ];
-
+  const [focus,setFocus] = useState(0);
+  const plans=[
+    ["Catat makan","Jurnal makan","Pilih waktu makan. Tambahkan makanan lewat pencarian atau pemindai.","Buka jurnal","/diary"],
+    ["Atur menu","Rencana makan","Lihat menu dari programmu dan pilih jadwal yang ingin dibuka.","Lihat program","/program"],
+    ["Konsultasi","Temui ahli gizi","Pelajari profil ahli gizi sebelum menentukan pilihan.","Cari ahli gizi","/ahli-gizi"]
+  ]
+  const selected=plans[focus];
   useEffect(() => {
     setBlogsLoading(true);
     setBlogsError(false);
@@ -87,157 +88,35 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen overflow-hidden bg-white text-slate-900">
-      <Scene3DBackground subtle />
-      {/* 1. HERO SECTION */}
-      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-6 overflow-hidden">
-        {/* ===== FRUIT BACKGROUND — fills right 70% of hero, fades left ===== */}
-        <div
-          className="absolute top-0 right-0 h-full pointer-events-none"
-          style={{
-            width: '70%',
-            backgroundImage: "url('/api/local-image?file=bg%201.jpeg')",
-            backgroundSize: 'cover',
-            backgroundPosition: 'center top',
-          }}
-        >
-          {/* Left gradient fade — dissolves fruit into white near text */}
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(255,255,255,1) 0%, rgba(255,255,255,0.7) 15%, rgba(255,255,255,0.1) 38%, transparent 60%)' }} />
-          {/* Top fade */}
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(255,255,255,0.6) 0%, transparent 22%)' }} />
-          {/* Bottom fade */}
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.2) 22%, transparent 45%)' }} />
-        </div>
-
-        <div className="container mx-auto max-w-7xl relative z-10">
-          <div className="flex flex-col lg:flex-row items-center gap-12">
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="lg:w-[55%] space-y-8 text-center lg:text-left"
-            >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.2, duration: 0.5 }}
-              >
-                <span className="inline-block px-4 py-1.5 rounded-full bg-green-50 text-green-700 text-[11px] font-black uppercase tracking-[0.2em] mb-2 border border-green-100">
-                  <FiCheckCircle className="inline mr-2" /> Dipercaya 10.000+ Klien
-                </span>
-              </motion.div>
-
-              <h1 className="text-5xl lg:text-[72px] font-black leading-[1.05] text-slate-900 tracking-tighter">
-                Transformasi <span className="text-green-600">Kesehatan</span> Anda Bersama Ahli Gizi.
-              </h1>
-
-              <p className="text-lg lg:text-xl text-slate-500 max-w-[540px] leading-relaxed mx-auto lg:mx-0 font-medium">
-                Capai target tubuh ideal melalui program nutrisi personal yang dirancang khusus oleh ahli gizi tersertifikasi.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start">
-                <Link href="/kalkulator-gratis">
-                  <Button size="xl" className="w-full sm:w-auto px-12 font-black group shadow-2xl shadow-green-900/20">
-                    Coba Kalkulator Gratis <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </Link>
-                <Link href="/ahli-gizi">
-                  <Button variant="outline" size="xl" className="w-full sm:w-auto px-10 font-black border-slate-100">
-                    Konsultasi Ahli Gizi
-                  </Button>
-                </Link>
-              </div>
-
-              {/* Social Proof */}
-              <div className="flex flex-col sm:flex-row items-center gap-6 pt-10 border-t border-slate-50">
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { icon: FiCheckCircle, title: 'Gratis dicoba', text: 'Tanpa login' },
-                    { icon: FiShield, title: 'Privasi aman', text: 'Data seperlunya' },
-                    { icon: FiActivity, title: 'Praktis', text: 'Mudah dipahami' },
-                  ].map(({ icon: Icon, title, text }) => (
-                    <div key={title} className="rounded-2xl border border-slate-100 bg-white/75 p-3 shadow-sm">
-                      <Icon className="h-5 w-5 text-emerald-600" aria-hidden="true" />
-                      <p className="mt-2 text-[11px] font-black text-slate-900">{title}</p>
-                      <p className="mt-0.5 text-[10px] font-medium text-slate-500">{text}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="text-center sm:text-left">
-                  <div className="flex items-center justify-center sm:justify-start text-amber-400 gap-0.5 mb-1">
-                    {[1, 2, 3, 4, 5].map(s => <FiStar key={s} className="fill-current" />)}
-                  </div>
-                  <p className="text-sm text-slate-400 font-bold uppercase tracking-widest">
-                    <span className="text-slate-900 font-black">4.9 ★</span> dari 2.300+ Klien Puas
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Right Visual — Doctor photo + Stat Card below */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.9, ease: "easeOut" }}
-              className="lg:w-[45%] flex flex-col items-center justify-end gap-4"
-            >
-              <div className="relative w-full max-w-[440px] rounded-[2.5rem] border border-white/80 bg-white/65 p-4 shadow-[0_24px_70px_rgba(22,163,74,.16)] backdrop-blur-2xl sm:p-6">
-                <div className="absolute -right-3 top-8 rounded-full border border-emerald-100 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-emerald-700 shadow-lg">Gratis · Tanpa login</div>
-                <div className="rounded-[2rem] bg-gradient-to-br from-emerald-600 to-teal-700 p-5 text-white sm:p-6">
-                  <div className="flex items-center justify-between"><div><p className="text-xs font-bold text-emerald-100">Ringkasan kesehatan</p><p className="mt-1 text-xl font-black">Langkah pertamamu</p></div><FiActivity className="h-8 w-8 text-emerald-100" aria-hidden="true" /></div>
-                  <div className="mt-6 grid grid-cols-2 gap-3"><div className="rounded-2xl bg-white/15 p-4 backdrop-blur"><p className="text-[10px] font-bold uppercase tracking-widest text-emerald-100">BMI</p><p className="mt-2 text-3xl font-black">22.5</p><p className="mt-1 text-xs text-emerald-100">Seimbang</p></div><div className="rounded-2xl bg-white/15 p-4 backdrop-blur"><p className="text-[10px] font-bold uppercase tracking-widest text-emerald-100">Kalori</p><p className="mt-2 text-3xl font-black">2.100</p><p className="mt-1 text-xs text-emerald-100">kkal / hari</p></div></div>
-                  <div className="mt-3 flex items-center justify-between rounded-2xl bg-white/10 px-4 py-3"><span className="text-xs font-bold text-emerald-100">Kebutuhan air</span><span className="text-sm font-black">2.4 L / hari</span></div>
-                </div>
-                <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-slate-100 bg-white/80 p-4"><div><p className="text-xs font-black uppercase tracking-widest text-emerald-700">Insight personal</p><p className="mt-1 text-sm font-semibold text-slate-600">Hasil mudah dipahami dan bisa kamu jadikan langkah awal.</p></div><FiArrowRight className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" /></div>
-              </div>
-
-              {/* Stat Card — directly below the photo */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
-                className="flex items-stretch justify-between rounded-2xl overflow-hidden whitespace-nowrap w-full max-w-[440px]"
-                style={{
-                  background: 'rgba(255,255,255,0.90)',
-                  backdropFilter: 'blur(20px)',
-                  WebkitBackdropFilter: 'blur(20px)',
-                  border: '1px solid rgba(255,255,255,0.85)',
-                  boxShadow: '0 8px 32px rgba(22,163,74,0.18), 0 2px 8px rgba(0,0,0,0.06)',
-                }}
-              >
-                <div className="flex-1 text-center py-4 px-3">
-                  <p className="text-xl font-black text-green-600 leading-none">Gratis</p>
-                  <p className="text-[9px] font-black uppercase tracking-widest text-slate-500 mt-1">Mulai tanpa login</p>
-                </div>
-                <div className="w-px bg-gradient-to-b from-transparent via-slate-200 to-transparent" />
-                <div className="flex-1 text-center py-4 px-3">
-                  <p className="text-xl font-black text-slate-800 leading-none">3 langkah</p>
-                  <p className="text-[9px] font-black uppercase tracking-widest text-slate-500 mt-1">Data ke insight</p>
-                </div>
-                <div className="w-px bg-gradient-to-b from-transparent via-slate-200 to-transparent" />
-                <div className="flex-1 text-center py-4 px-3">
-                  <p className="text-xl font-black text-emerald-600 leading-none">24/7</p>
-                  <p className="text-[9px] font-black uppercase tracking-widest text-slate-500 mt-1">Akses kapan saja</p>
-                </div>
-              </motion.div>
-            </motion.div>
+      <section className="dc-in">
+        <div className="dc-intro">
+         <div><small>DietCare &nbsp; / &nbsp; Pendamping gizi harian</small>
+         <h1>Mulai dari <br/><em>piringmu.</em></h1>
+         <p>Catat makanan, susun menu, dan bahas progresmu bersama ahli gizi. Pilih satu langkah untuk hari ini.</p>
+         <div className="dc-links"><Link href="/register">Buat akun <FiArrowRight/></Link><Link href="/kalkulator-gratis">Coba kalkulator</Link></div>
+         <a className="dc-help" href="https://wa.me/6285798137527">Tanya program di WhatsApp · 085798137527</a></div>
+         <div className="dc-stage" data-depth="">
+          <div className="dc-plate" aria-hidden="true"><i/><b/><span/></div>
+          <div className="dc-mini" data-layer="" aria-live="polite"><small>Jelajahi fitur &nbsp; / &nbsp; 0{focus+1}</small>
+           <h2>{selected[1]}</h2><p>{selected[2]}</p><Link href={selected[4]}>{selected[3]} <FiArrowRight/></Link>
           </div>
+          <div className="dc-tabs">{plans.map(([label],i)=><button key={label} aria-pressed={focus===i} onClick={()=>setFocus(i)}>{label}</button>)}</div>
+         </div>
         </div>
       </section>
-
       {/* 2. STARTING PATH */}
       <section className="relative overflow-hidden bg-emerald-50/60 px-6 py-20">
         <div className="absolute -right-24 top-0 h-64 w-64 rounded-full bg-amber-100/60 blur-3xl" aria-hidden="true" />
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <span className="mb-3 inline-block rounded-full border border-emerald-200 bg-white/80 px-4 py-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-emerald-700">Mulai dari sini</span>
-            <h2 className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">Dari data sederhana menjadi langkah yang lebih jelas</h2>
+            <h2 className="text-3xl font-black tracking-tight text-slate-900 md:text-4xl">Tiga cara mengenal kebutuhanmu</h2>
             <p className="mt-4 text-base leading-7 text-slate-600">Tidak perlu menebak harus mulai dari mana. Ikuti alur singkat ini sesuai kebutuhanmu.</p>
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {[
               { number: '01', icon: FiActivity, title: 'Kenali kondisi tubuh', text: 'Gunakan kalkulator gratis untuk mendapatkan gambaran BMI, kalori, dan hidrasi.', href: '/kalkulator-gratis', action: 'Mulai cek gratis' },
-              { number: '02', icon: FiTrendingDown, title: 'Pahami insight', text: 'Baca penjelasan hasil dan pilih kebiasaan kecil yang paling mungkin kamu jalankan.', href: '/blog', action: 'Baca panduan' },
+              { number: '02', icon: FiTrendingDown, title: 'Pahami hasilmu', text: 'Baca penjelasan hasil dan pilih kebiasaan kecil yang paling mungkin kamu jalankan.', href: '/blog', action: 'Baca panduan' },
               { number: '03', icon: FiMessageCircle, title: 'Dapatkan dukungan', text: 'Jika membutuhkan arahan personal, lanjutkan dengan konsultasi bersama ahli gizi.', href: '/ahli-gizi', action: 'Temukan ahli gizi' },
             ].map(({ number, icon: Icon, title, text, href, action }) => (
               <Link key={number} href={href} className="group rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-sm backdrop-blur transition hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-200">
@@ -356,7 +235,7 @@ export default function HomePage() {
                 </span>
               </h2>
               <p className="text-emerald-100/80 text-lg font-medium leading-relaxed max-w-lg mx-auto lg:mx-0">
-                Gunakan 8+ fitur kalkulator gizi pintar kami. Hitung BMI, TDEE, kalori terbakar, jadwal puasa, hingga menu diet sesuai budget.
+                Gunakan fitur kalkulator gizi pintar kami. Hitung BMI, TDEE, kalori terbakar, jadwal puasa, hingga menu diet sesuai budget.
               </p>
 
               <div className="grid grid-cols-2 gap-4 text-emerald-200 text-sm font-semibold max-w-md mx-auto lg:mx-0 pt-4">
@@ -386,7 +265,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="text-2xl font-black mb-2">Smart Tools</h3>
                 <p className="text-emerald-200/70 text-center font-medium px-4">
-                  Didukung oleh algoritma gizi terbaru untuk hasil yang akurat.
+                  Hasil merupakan perkiraan. Diskusikan kebutuhan pribadi dengan ahli gizi.
                 </p>
               </div>
             </div>
@@ -477,34 +356,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. TESTIMONIAL */}
-      <section className="py-24 bg-slate-50/50 overflow-hidden">
-        <div className="container mx-auto max-w-7xl px-6 mb-20 text-center space-y-4">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-black uppercase tracking-[0.2em] mb-2 border border-slate-200">
-            Success Stories
-          </span>
-          <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight">Kisah Sukses <span className="text-green-600">Klien Kami</span></h2>
-        </div>
-
-        <div className="relative mx-auto max-w-7xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]">
-          <div className="flex w-max animate-marquee-slow hover:[animation-play-state:paused]" aria-label="Testimoni pengguna">
-            {[...testimonials, ...testimonials].map((testimonial, index) => (
-              <article key={`${testimonial.name}-${index}`} className="mx-3 w-[min(86vw,390px)] shrink-0 rounded-[2rem] border border-white/80 bg-white/80 p-6 shadow-[0_18px_50px_rgba(15,23,42,.07)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-xl sm:mx-4 sm:p-7">
-                <div className="mb-6 flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div className="h-12 w-12 overflow-hidden rounded-2xl bg-emerald-50 ring-4 ring-emerald-50/70"><Image src={`https://i.pravatar.cc/100?img=${testimonial.image}`} alt={`Foto ${testimonial.name}`} width={48} height={48} /></div>
-                    <div><h5 className="font-black text-slate-900">{testimonial.name}</h5><p className="mt-0.5 text-xs font-semibold text-emerald-700">{testimonial.role}</p></div>
-                  </div>
-                  <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-black text-amber-700">5.0</span>
-                </div>
-                <div className="mb-4 flex gap-0.5 text-amber-400" aria-label="Rating 5 dari 5">{[1, 2, 3, 4, 5].map((star) => <FiStar key={star} className="h-4 w-4 fill-current" aria-hidden="true" />)}</div>
-                <p className="text-base font-medium leading-7 text-slate-600">“{testimonial.quote}”</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
+      <section className="dc-note"><h2>Masih memilih program?</h2><p>Cek harga dan fasilitas terlebih dahulu. Sampaikan pertanyaan umum lewat WhatsApp. Untuk data kesehatan pribadi, gunakan ruang konsultasi.</p><Link href="/harga">Bandingkan program →</Link></section>
       {/* 6. ARTIKEL BLOG */}
       <section className="py-32 bg-white px-6">
         <div className="container mx-auto max-w-7xl">
@@ -627,7 +479,7 @@ export default function HomePage() {
 
             <div className="max-w-3xl mx-auto space-y-10 relative z-10">
               <h2 className="text-4xl md:text-6xl font-black leading-tight tracking-tight">Siap Untuk Memulai <br /> <span className="text-green-500">Perubahan Anda?</span></h2>
-              <p className="text-slate-400 text-xl font-medium leading-relaxed">Bergabunglah dengan ribuan orang lainnya yang telah berhasil mengubah gaya hidup menjadi lebih sehat dan bahagia bersama DietCare.</p>
+              <p className="text-slate-400 text-xl font-medium leading-relaxed">Mulai dengan membuat akun atau coba kalkulator dulu tanpa login.</p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
                 <Link href="/register">
                   <Button size="xl" className="w-full sm:w-auto px-12 font-black shadow-2xl shadow-green-900/40">Daftar Sekarang</Button>

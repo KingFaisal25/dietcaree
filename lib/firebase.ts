@@ -13,5 +13,5 @@ const firebaseConfig = {
 
 const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
-export const database = getDatabase(app);
+export const database = firebaseConfig.databaseURL || firebaseConfig.projectId ? getDatabase(app) : null;
 export default app;

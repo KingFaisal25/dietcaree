@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import localFont from "next/font/local";
+
 import "./globals.css";
+import "./daily.css";
 import { WaFloatingButton } from "@/components/WaFloatingButton";
 import Script from "next/script";
 import Providers from "./providers";
 import ErrorBoundary from "@/components/ErrorBoundary";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+const plusJakartaSans = localFont({
+  src: "./fonts/GeistVF.woff", weight:"100 900",
   variable: "--font-display",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/GeistVF.woff", weight:"100 900",
   variable: "--font-body",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "DietCare - Konsultasi Gizi & Diet Online Profesional",
-  description: "Transformasi kesehatan Anda bersama ahli gizi berlisensi. Program Body Goals, Body for Baby, dan Clinicare dengan panduan nutrisi berbasis sains.",
+  description: "Transformasi kesehatan Anda bersama ahli gizi. Program Body Goals, Body for Baby, dan Clinicare dengan panduan nutrisi berbasis sains.",
   keywords: ["konsultasi gizi", "diet online", "ahli gizi", "body goals", "diet sehat", "nutrisi ibu hamil", "diet diabetes"],
   authors: [{ name: "DietCare Team" }],
   manifest: "/manifest.json",
@@ -30,8 +32,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "DietCare - Konsultasi Gizi & Diet Online Profesional",
-    description: "Transformasi kesehatan Anda bersama ahli gizi berlisensi. Program Body Goals, Body for Baby, dan Clinicare.",
-    url: "https://dietcare.com",
+    description: "Transformasi kesehatan Anda bersama ahli gizi. Program Body Goals, Body for Baby, dan Clinicare.",
+    url: "https://dietcaree-king.vercel.app",
     siteName: "DietCare",
     locale: "id_ID",
     type: "website",
@@ -39,7 +41,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "DietCare - Konsultasi Gizi & Diet Online Profesional",
-    description: "Transformasi kesehatan Anda bersama ahli gizi berlisensi.",
+    description: "Transformasi kesehatan Anda bersama ahli gizi.",
   },
 };
 
@@ -53,26 +55,15 @@ export default function RootLayout({
     "@type": "HealthAndBeautyBusiness",
     "name": "DietCare",
     "alternateName": "DietCare",
-    "url": "https://dietcare.com",
-    "logo": "https://dietcare.com/favicon.ico",
-    "image": "https://dietcare.com/hero-image.jpg",
-    "sameAs": [
-      "https://instagram.com/dietcare",
-      "https://facebook.com/dietcare",
-      "https://tiktok.com/@dietcare"
-    ],
-    "description": "Platform konsultasi gizi dan diet online profesional bersama ahli gizi berlisensi. Kami menyediakan program Body Goals, Body for Baby, dan Clinicare.",
+    "url": "https://dietcaree-king.vercel.app",
+    "logo": "https://dietcaree-king.vercel.app/favicon.ico",
+    "description": "Platform konsultasi gizi dan diet online profesional bersama ahli gizi. Kami menyediakan program Body Goals, Body for Baby, dan Clinicare.",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Ciwidey",
       "addressLocality": "Kabupaten Bandung",
       "addressRegion": "Jawa Barat",
       "addressCountry": "ID"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": -6.2088,
-      "longitude": 106.8456
     },
     "telephone": "+6285798137527",
     "openingHoursSpecification": [
@@ -96,10 +87,10 @@ export default function RootLayout({
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "url": "https://dietcare.com",
+    "url": "https://dietcaree-king.vercel.app",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://dietcaresalma.com/blog?q={search_term_string}",
+      "target": "https://dietcaree-king.vercel.app/blog?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };
@@ -126,7 +117,7 @@ export default function RootLayout({
           src="https://meet.jit.si/external_api.js"
           strategy="lazyOnload"
         />
-      </body>
+      <Script src="/depth.js" strategy="afterInteractive" /></body>
     </html>
   );
 }

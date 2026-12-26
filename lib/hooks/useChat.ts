@@ -47,7 +47,7 @@ export function useChat({ chatRoomId, currentUserId, currentUserName, currentUse
 
   // ── Subscribe to messages ─────────────────────────────
   useEffect(() => {
-    if (!chatRoomId) return;
+    if (!database || !chatRoomId) return;
 
     const messagesRef = query(ref(database, `chats/${chatRoomId}/messages`), orderByChild("timestamp"));
 
@@ -72,7 +72,7 @@ export function useChat({ chatRoomId, currentUserId, currentUserName, currentUse
 
   // ── Subscribe to partner typing ───────────────────────
   useEffect(() => {
-    if (!chatRoomId) return;
+    if (!database || !chatRoomId) return;
 
     const partnerRole = currentUserRole === "client" ? "nutritionist" : "client";
     const typingRef = ref(database, `chats/${chatRoomId}/typing/${partnerRole}`);
@@ -86,6 +86,7 @@ export function useChat({ chatRoomId, currentUserId, currentUserName, currentUse
 
   // ── Connection status ─────────────────────────────────
   useEffect(() => {
+    if (!database) return;
     const connectedRef = ref(database, ".info/connected");
     const unsubscribe = onValue(connectedRef, (snapshot) => {
       setIsConnected(snapshot.val() === true);
@@ -96,7 +97,7 @@ export function useChat({ chatRoomId, currentUserId, currentUserName, currentUse
 
   // ── Set presence (online/offline) ─────────────────────
   useEffect(() => {
-    if (!chatRoomId || !currentUserRole) return;
+    if (!database || !chatRoomId || !currentUserRole) return;
 
     const presenceRef = ref(database, `chats/${chatRoomId}/presence/${currentUserRole}`);
     set(presenceRef, true);
@@ -110,7 +111,7 @@ export function useChat({ chatRoomId, currentUserId, currentUserName, currentUse
   // ── Send message ──────────────────────────────────────
   const sendMessage = useCallback(
     async (content: string, type: ChatMessage["type"] = "text") => {
-      if (!chatRoomId || !content.trim()) return;
+      if (!database || !chatRoomId || !content.trim()) return;
 
       const messagesRef = ref(database, `chats/${chatRoomId}/messages`);
       await push(messagesRef, {
@@ -133,7 +134,7 @@ export function useChat({ chatRoomId, currentUserId, currentUserName, currentUse
   // ── Mark as read ──────────────────────────────────────
   const markAsRead = useCallback(
     async (messageId: string) => {
-      if (!chatRoomId) return;
+      if (!database || !chatRoomId) return;
       const messageRef = ref(database, `chats/${chatRoomId}/messages/${messageId}`);
       await update(messageRef, { isRead: true });
     },
@@ -150,7 +151,7 @@ export function useChat({ chatRoomId, currentUserId, currentUserName, currentUse
   // ── Typing indicator ──────────────────────────────────
   const setTyping = useCallback(
     (isTyping: boolean) => {
-      if (!chatRoomId) return;
+      if (!database || !chatRoomId) return;
 
       const typingRef = ref(database, `chats/${chatRoomId}/typing/${currentUserRole}`);
       set(typingRef, isTyping);

@@ -126,7 +126,7 @@ export default function NadiaChat() {
         <button
           onClick={() => setIsOpen(true)}
           aria-label="Buka chat dengan Nadia"
-          className="fixed bottom-6 right-6 group flex items-center gap-3 rounded-full px-5 py-3.5 text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:gap-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-500/40"
+          className="dc-nadia fixed bottom-6 right-6 group flex items-center gap-3 rounded-full px-5 py-3.5 text-white shadow-2xl transition-all duration-300 hover:scale-105 hover:gap-4 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-green-500/40"
           style={{
             background: "linear-gradient(135deg, #16a34a 0%, #15803d 50%, #166534 100%)",
             boxShadow: "0 8px 32px rgba(22,163,74,0.45), 0 2px 8px rgba(0,0,0,0.15)",
@@ -146,7 +146,7 @@ export default function NadiaChat() {
       {/* ── Chat window ── */}
       {isOpen && (
         <div
-          className="fixed bottom-6 right-6 z-50 flex w-[95vw] max-w-[460px] flex-col rounded-3xl overflow-hidden shadow-2xl"
+          className="fixed bottom-4 right-[2.5vw] sm:right-6 z-50 flex w-[95vw] max-w-[460px] flex-col rounded-3xl overflow-hidden shadow-2xl"
           style={{
             background: "linear-gradient(160deg, #f0fdf4 0%, #dcfce7 40%, #f0fdf4 100%)",
             border: "1px solid rgba(22,163,74,0.18)",

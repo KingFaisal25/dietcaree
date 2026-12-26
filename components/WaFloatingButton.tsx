@@ -1,5 +1,6 @@
 'use client';
 
+import {usePathname} from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import { getWaLink } from '@/lib/wa';
 
@@ -22,8 +23,10 @@ export function WaFloatingButton() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const path=usePathname();
+  if (/^\/(login|register|admin)(\/|$)/.test(path))return null;
   const waLink = getWaLink(
-    'Halo kak, saya mau konsultasi gizi gratis. Boleh bantu rekomendasikan program yang cocok untuk saya?'
+    'Halo kak, saya mau bertanya tentang DietCare. Boleh bantu rekomendasikan program yang cocok untuk saya?'
   );
 
   return (
@@ -33,8 +36,8 @@ export function WaFloatingButton() {
       rel="noopener noreferrer"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      aria-label="Konsultasi Gratis via WhatsApp"
-      className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-full bg-[#25D366] text-white shadow-lg shadow-[#25D366]/30 transition-all duration-400 hover:bg-[#20ba5a] hover:shadow-xl hover:shadow-[#25D366]/40 hover:scale-105 active:scale-95 ${
+      aria-label="WhatsApp DietCare 085798137527"
+      className={`fixed bottom-6 left-3 z-40 flex items-center gap-2.5 rounded-full bg-[#105548] text-white shadow-lg shadow-[#25D366]/30 transition-all duration-400 hover:bg-[#20ba5a] hover:shadow-xl hover:shadow-[#25D366]/40 hover:scale-105 active:scale-95 ${
         isVisible
           ? 'translate-y-0 opacity-100'
           : 'translate-y-12 opacity-0 pointer-events-none'
@@ -55,7 +58,7 @@ export function WaFloatingButton() {
       {/* Label — tampil saat hover */}
       {isHovered && (
         <span className="text-sm font-semibold whitespace-nowrap animate-in fade-in duration-200">
-          Konsultasi Gratis
+          085798137527
         </span>
       )}
     </a>
